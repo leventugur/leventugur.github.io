@@ -94,9 +94,8 @@ if(d>0)for(let pt of line){
  let x=pt[0],t=x-635
  const ramp=(a,b)=>1/(1+Math.exp((a-x)/b))
  const lift=ramp(580,38)*(1-ramp(1010,45))*(1-m)
- const z=.047*t-20*w+1.15*d
- const ripple=sin(z+.58*sin(.019*t-8*w))+.38*sin(.079*t-34*w+2*d)+.18*sin(.107*t-44*w-2*d)
- pt[1]-=lift*(32*Math.exp(-d*1.37)+18*ramp(665,42)*ripple*Math.exp(-d*2.36))
+ const ripple=sin(2*PI*t/208-12*w+.38*d)
+ pt[1]-=lift*(32*Math.exp(-d*1.37)+6.5*ramp(665,42)*ripple*Math.exp(-d*2.36))
 }
  let g=c.createLinearGradient(0,0,1374,0)
  for(let [t,k] of [[0,.52],[.24,.94],[.65,1],[1,.55]])g.addColorStop(t,(light?'rgba(0,109,118,':'rgba(89,209,206,')+k*Math.exp(-j*(side>0?.123:.38))+')')
