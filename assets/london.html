@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flight and sound over London</title><style>body{margin:0;background:#131B20;display:grid;place-items:center;height:100dvh}canvas{width:min(100vw,120dvh);display:block;outline-offset:-3px}</style><canvas width="1374" height="1145" tabindex="0" role="button" aria-label="Play or pause airflow and sound over London. Click or press space."></canvas><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flight and sound over London</title><style>body{margin:0;background:#131B20;display:grid;place-items:center;height:100dvh}canvas{width:min(100vw,120dvh);display:block;outline-offset:-3px}</style><canvas width="1374" height="1145" role="img" aria-label="Airflow and sound over London."></canvas><script>
 const a=document.querySelector('canvas'),c=a.getContext('2d'),bg=new Image()
 c.scale(a.width/1374,a.height/1145)
 let light=false,plate,plateLight
@@ -130,8 +130,6 @@ c.globalAlpha=1
 
 let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(a);let paused=matchMedia('(prefers-reduced-motion: reduce)').matches, elapsed=0,last=0
 function tick(t){if(visible&&!document.hidden&&!paused&&t-last>=1000/60-1){elapsed+=Math.min(65,t-last);last=t;frame(elapsed%16000/1000)}if(!paused)requestAnimationFrame(tick)}
-a.onclick=()=>{paused=!paused;if(!paused){last=performance.now();requestAnimationFrame(tick)}}
-a.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();a.click()}}
 if(typeof window!=='undefined')window.addEventListener('message',e=>{
  if(e.source!==window.parent||!['london:light','london:dark'].includes(e.data))return
  light=e.data==='london:light'
